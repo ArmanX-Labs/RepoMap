@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import ClarityProvider from "@/components/ClarityProvider";
-import PostHogProvider from "@/components/PostHogProvider";
-import { Toaster } from "sonner"
+import { Toaster } from "sonner";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,8 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RepoMap | Interactive Codebase Visualization",
-  description: "Visualize, analyze, and explore the architecture and function call graphs of your GitHub repositories.",
+  title: "RepoMap Agent | Open Agentic Codebase Explorer",
+  description:
+    "Explore unfamiliar codebases visually or via Open Agentic Web agents: find where features live, trace blast radius, and get grounded reading orders.",
 };
 
 export default function RootLayout({
@@ -32,11 +30,11 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <link rel="agent-manifest" href="/agent-manifest.json" />
+      </head>
       <body className="min-h-full flex flex-col">
         {children}
-        <ClarityProvider />
-        <PostHogProvider />
-        <Analytics />
         <Toaster theme="dark" position="top-right" richColors />
       </body>
     </html>

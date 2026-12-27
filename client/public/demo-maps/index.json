@@ -1,0 +1,23 @@
+{
+  "updatedAt": "2026-12-27T17:38:12.350Z",
+  "repos": [
+    {
+      "id": "repomap",
+      "name": "ArmanX-Labs/RepoMap",
+      "repoUrl": "https://github.com/ArmanX-Labs/RepoMap",
+      "description": "Visual codebase architecture explorer turning GitHub repositories into interactive AST dependency graphs and impact maps.",
+      "commitHash": "434ed42",
+      "fileCount": 71,
+      "nodeCount": 293,
+      "edgeCount": 355,
+      "apiEndpointCount": 16,
+      "languages": [
+        "JavaScript",
+        "TypeScript",
+        "TypeScript (React)"
+      ],
+      "frameworks": [],
+      "mapUrl": "./demo-maps/repomap.json"
+    }
+  ]
+}

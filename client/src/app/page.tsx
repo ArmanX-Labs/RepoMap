@@ -9,6 +9,7 @@ import Header from "@/components/Header";
 import LeftSidebar from "@/components/LeftSidebar";
 import FileSidebar from "@/components/FileSidebar";
 import LandingPage from "@/components/LandingPage";
+import AgenticAssistant from "@/components/AgenticAssistant";
 import { Sparkles, Download, Loader2, BookOpen, Bot, ListTodo, Activity, ShieldCheck, GitBranch, Zap, CheckCircle2, File as FileIcon } from "lucide-react";
 import { toast } from "sonner";
 
@@ -448,6 +449,76 @@ export default function Home() {
   const [leftWidth, setLeftWidth] = useState(240);
   const [isLeftSidebarCollapsed, setIsLeftSidebarCollapsed] = useState(false);
   const [rightWidth, setRightWidth] = useState(360);
+  const [isAgentOpen, setIsAgentOpen] = useState(true);
+  const [activeDemoRepoId, setActiveDemoRepoId] = useState<string | null>(null);
+
+  const handleLoadDemoRepo = useCallback(async (demoId: string) => {
+    try {
+      const res = await fetch(`/demo-maps/${demoId}.json`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const demo = await res.json();
+
+      // Adapt compact demo map into RepoGraph's expected { nodes, edges, techStack } shape
+      const folderNodes = (demo.folders || []).map((f: { path: string; name: string; files: string[] }) => ({
+        id: `folder::${f.path}`,
+        label: f.name,
+        path: f.path,
+        type: "folder",
+        files: f.files || [],
+        subfolders: [],
+      }));
+
+      const folderEdges = (demo.folders || []).flatMap((f: { path: string; files: string[] }) =>
+        (f.files || []).map((filePath: string) => ({
+          source: `folder::${f.path}`,
+          target: filePath,
+          type: "contains",
+        }))
+      );
+
+      const fileEdges = (demo.nodes || [])
+        .filter((n: { type: string; file: string; id: string }) => n.type !== "file" && n.file)
+        .map((n: { file: string; id: string }) => ({
+          source: n.file,
+          target: n.id,
+          type: "contains",
+        }));
+
+      const fullGraph = {
+        nodes: [...folderNodes, ...(demo.nodes || [])],
+        edges: [...folderEdges, ...fileEdges, ...(demo.edges || [])],
+        techStack: demo.techStack,
+      };
+
+      setGraph(fullGraph);
+      setRepoId(demo.repoUrl || demo.id);
+      setRepoUrl(demo.repoUrl || "");
+      setActiveDemoRepoId(demo.id);
+      setSelectedNodeId(undefined);
+      toast.success(`Loaded instant map: ${demo.name} (${demo.fileCount} files)`);
+    } catch (err) {
+      toast.error(`Could not load demo map "${demoId}"`);
+      console.error(err);
+    }
+  }, []);
+
+  useEffect(() => {
+    const onHighlightNodes = (event: Event) => {
+      const detail = (event as CustomEvent<{ repo?: string; paths?: string[]; mode?: string }>).detail;
+      if (!detail?.paths?.length) return;
+      if (!graph && detail.repo) {
+        void handleLoadDemoRepo(detail.repo);
+      }
+      setSelectedNodeId(detail.paths[0]);
+      toast.info(
+        detail.mode === "blast_radius"
+          ? `Highlighted ${detail.paths.length} blast-radius file(s) on graph`
+          : `Focused ${detail.paths[0]} on graph`
+      );
+    };
+    window.addEventListener("repomap:highlight-nodes", onHighlightNodes);
+    return () => window.removeEventListener("repomap:highlight-nodes", onHighlightNodes);
+  }, [graph, handleLoadDemoRepo]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -660,6 +731,13 @@ export default function Home() {
             />
           </div>
         )}
+
+        <AgenticAssistant
+          isOpen={isAgentOpen}
+          onToggle={() => setIsAgentOpen((prev) => !prev)}
+          onLoadDemoRepo={handleLoadDemoRepo}
+          activeRepoId={activeDemoRepoId}
+        />
       </div>
 
       {/* Large-graph export confirmation — styled in-app instead of a

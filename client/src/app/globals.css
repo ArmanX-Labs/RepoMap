@@ -79,3 +79,114 @@ body {
 .lod-low .lod-compact-circle {
   display: flex !important;
 }
+
+/* Open Agentic Web runtime panel styles (adapted from agentify-website/templates/assistant.css) */
+#agent-app {
+  --ns-font: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --ns-bg: #0f1117;
+  --ns-fg: #f4f4f5;
+  --ns-primary: #2563eb;
+  --ns-accent: #1d4ed8;
+  --ns-border: rgba(255, 255, 255, 0.14);
+  --ns-panelbg: #141720;
+  --ns-msgbg: #1b1f2c;
+  --ns-muted: #a1a1aa;
+  color: var(--ns-fg);
+}
+
+#agent-app.ns-composed-app [data-ns-slot="chat"] {
+  min-height: 380px;
+  height: 460px;
+}
+
+#agent-app .ns-chat {
+  background: var(--ns-bg);
+}
+
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] {
+  width: auto;
+}
+
+#agent-app .ns-header {
+  flex-wrap: wrap;
+}
+
+#agent-app .ns-settings-body label {
+  margin: 4px 0;
+  font-weight: 400;
+}
+
+#agent-app .ns-w-label {
+  font-family: inherit;
+}
+
+#agent-app .ns-widget label {
+  margin: 0;
+}
+
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle {
+  font-weight: 400;
+}
+
+#agent-app .ns-w-toggle {
+  font-size: 13px;
+}
+
+#agent-app button {
+  margin: 0;
+}
+
+#agent-app .ns-w-choice {
+  color: var(--ns-fg);
+}
+
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover {
+  background: transparent;
+}
+
+#agent-app .ns-consent {
+  background: #271f09;
+  color: #fef3c7;
+}
+
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status {
+  display: none;
+}
+
+#agent-app .ns-msg {
+  overflow-wrap: break-word;
+}
+
+#agent-app .ns-consent-actions {
+  flex-wrap: wrap;
+}
+
+#agent-app .ns-consent-actions button {
+  white-space: nowrap;
+}
+
+body > dialog h2 {
+  margin: 0 0 12px;
+  font: 700 1.25em system-ui, sans-serif;
+}
+
+body > dialog button {
+  margin-right: 8px;
+}
+
+.assistant-review {
+  max-width: 640px;
+  width: 85%;
+  max-height: 85vh;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 24px;
+  background: #141720;
+  color: #f4f4f5;
+  font: 16px system-ui, sans-serif;
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "repomap",
+      "front_man": "repomap_guide",
+      "aliases": [
+        "repomap",
+        "repomap_guide"
+      ],
+      "url": "repomap"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

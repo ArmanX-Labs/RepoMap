@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "repomap",
+  "front_man": "repomap_guide",
+  "available": false,
+  "reason": "Static agentic bundle; read-only codebase tools are shared cross-origin through bridge/action-bridge.html."
+}

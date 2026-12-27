@@ -1,0 +1,84 @@
+{
+  "brand": "RepoMap Agent",
+  "networks": [
+    {
+      "name": "repomap",
+      "front_man": "repomap_guide",
+      "hocon": "./repomap.network.json",
+      "description": "Explore unfamiliar codebases: find where features live, trace blast radius before editing, and get a grounded reading order.",
+      "tags": [
+        "agentified-website",
+        "developer-tools",
+        "codebase-intelligence"
+      ],
+      "sample_queries": [
+        "Which repositories are loaded in RepoMap right now?",
+        "I am new to RepoMap. Where is impact analysis handled and how is the repo structured?",
+        "If I modify calculateBlastRadius in server/src/services/impactAnalyzer.ts, what else breaks?",
+        "I am new to this repo — what files should I read first and in what order?",
+        "Where is the quantum blockchain billing module in src/quantum/billing.ts?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "/api/llm/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs RepoMap's codebase intelligence network in the browser and shares read-only AST query tools with peer sites through bridge/action-bridge.html."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "repomap",
+    "front_man": "repomap_guide",
+    "available": false,
+    "reason": "Static agentic bundle; read-only codebase tools are shared cross-origin through bridge/action-bridge.html."
+  },
+  "theme": {
+    "primary": "#2563eb"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "repomap",
+        "front_man": "repomap_guide",
+        "aliases": [
+          "repomap",
+          "repomap_guide"
+        ],
+        "url": "repomap"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_repos",
+      "get_structure",
+      "search_symbols",
+      "get_blast_radius",
+      "get_reading_order",
+      "highlight_graph_nodes"
+    ]
+  }
+}
